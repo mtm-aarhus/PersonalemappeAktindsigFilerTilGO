@@ -75,9 +75,6 @@ def send_ingen_doko_mail(SagsID, ModtagerMail, orchestrator_connection):
     msg['To'] = ModtagerMail
     msg['From'] = SCREENSHOT_SENDER
     msg['Subject'] = f"Sag nr. {SagsID}: Aktliste kunne ikke oprettes"
-    UdviklerMail = orchestrator_connection.get_constant('balas').value
-    msg['Reply-To'] = UdviklerMail
-    msg['Bcc'] = UdviklerMail
     msg.set_content("Please enable HTML to view this message.")
     msg.add_alternative(mailtekst, subtype='html')
 
@@ -89,8 +86,6 @@ def send_ingen_doko_mail(SagsID, ModtagerMail, orchestrator_connection):
 
 def send_succes_email(SagsID, ModtagerMail, Url, orchestrator_connection, ikke_konverterede_filer, fejlede_uploads=None):
    
-    UdviklerMail = orchestrator_connection.get_constant('balas').value
-
     subject = f"Sag nr. {SagsID}: Dokumenterne er overført til GO"
 
     if ikke_konverterede_filer:
@@ -136,8 +131,6 @@ def send_succes_email(SagsID, ModtagerMail, Url, orchestrator_connection, ikke_k
     msg['To'] = ModtagerMail
     msg['From'] = SCREENSHOT_SENDER
     msg['Subject'] = subject
-    msg['Reply-To'] = UdviklerMail
-    msg['Bcc'] = UdviklerMail
     msg.set_content("Please enable HTML to view this message.")
     msg.add_alternative(html, subtype='html')
 
